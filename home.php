@@ -10,7 +10,9 @@ if(!isset($_SESSION["auth"]))
 
 require_once __DIR__ . "/api/get_events.php";
 
-$events = getEvents();
+$currentPage = max(1, (int) ($_GET["page"] ?? 1));
+$events = getEvents($_GET["page"] ?? 1);
+$nbPages = getNbPages();
 
 $styles =
 [
@@ -56,7 +58,7 @@ $styles =
         'badge' => 'bg-purple-50 text-purple-700 border-purple-200',
     ],
 
-    'Entretien téléphonique' =>
+    'Entretien téléphonique / visio' =>
     [
         'label' => 'Entretien téléphonique',
         'dot'   => 'bg-purple-500 ring-4 ring-purple-50',
@@ -140,6 +142,12 @@ $defaultStyle = [
   </header>
 
   <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <span class="flex flex-row justify-center gap-5 font-semibold">
+      <?php for($i = 0 ; $i < $nbPages ; $i++): ?>
+        <a href="/home.php?page=<?= $i + 1 ?>" <?php if($i === $currentPage - 1) echo 'class="text-blue-500 font-bold"' ?>><?= $i + 1 ?></a>
+      <?php endfor ?>
+    </span>
 
     <div class="flex flex-col gap-6 p-4 bg-slate-50 min-h-screen">
       <?php foreach ($events as $company => $companyEvents): ?>
@@ -237,6 +245,12 @@ $defaultStyle = [
         </div>
       <?php endforeach; ?>
     </div>
+
+    <span class="flex flex-row justify-center gap-5 font-semibold">
+      <?php for($i = 0 ; $i < $nbPages ; $i++): ?>
+        <a href="/home.php?page=<?= $i + 1 ?>" <?php if($i === $currentPage - 1) echo 'class="text-blue-500 font-bold"' ?>><?= $i + 1 ?></a>
+      <?php endfor ?>
+    </span>
 
   </main>
 
