@@ -31,7 +31,7 @@ function getEvents(): array
             if(str_contains($event["type"], "Candidature ") && count($value) === 1)
             {
                 $ts = strtotime($event["date"]);
-                if(time() - $ts > 14 * 24 * 3600)
+                if(time() - $ts > 10 * 24 * 3600)
                 {
                     $event["relaunch"] = true;
                 }

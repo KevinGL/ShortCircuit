@@ -55,6 +55,13 @@ $styles =
         'dot'   => 'bg-purple-600 ring-4 ring-purple-100',
         'badge' => 'bg-purple-50 text-purple-700 border-purple-200',
     ],
+
+    'Entretien téléphonique' =>
+    [
+        'label' => 'Entretien téléphonique',
+        'dot'   => 'bg-purple-500 ring-4 ring-purple-50',
+        'badge' => 'bg-purple-40 text-purple-600 border-purple-100',
+    ],
 ];
 
 $defaultStyle = [
