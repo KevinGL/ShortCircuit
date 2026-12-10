@@ -4,6 +4,7 @@ session_start();
 
 require_once __DIR__ . "/utils/event.php";
 require_once __DIR__ . "/api/get_last_event.php";
+require_once __DIR__ . "/utils/pagination.php";
 
 if(!isset($_SESSION["auth"]))
 {
@@ -26,6 +27,8 @@ if(empty($events))
     header('location: ../home.php');
     die();
 }
+
+savePrevPage();
 
 ?>
 
@@ -62,7 +65,7 @@ if(empty($events))
     <header class="bg-white border-b border-slate-200 shadow-sm">
         <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex justify-between items-center">
             <h1 class="text-lg font-bold text-indigo-600">🚀 Nouvel Evénement</h1>
-            <a href="home.php" class="text-sm font-medium text-slate-500 hover:text-indigo-600 transition flex items-center gap-1">
+            <a href="home.php?page=<?= $_SESSION['prev_page'] ?>" class="text-sm font-medium text-slate-500 hover:text-indigo-600 transition flex items-center gap-1">
                 &larr; Revenir à la chronologie
             </a>
         </div>

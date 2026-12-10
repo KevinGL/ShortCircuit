@@ -42,4 +42,4 @@ $stmt->execute([
 ]);
 
 $_SESSION["flash"] = ["status" => "success", "message" => "Evénement mis à jour avec succès"];
-header('location: ../home.php');
+header('location: ../home.php?page=' . $_SESSION["prev_page"]);

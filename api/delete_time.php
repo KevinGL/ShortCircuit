@@ -36,4 +36,4 @@ $stmt = $pdo->prepare("DELETE FROM event WHERE society_id = :id");
 $stmt->execute(["id" => $id]);
 
 $_SESSION["flash"] = ["status" => "error", "message" => "Chronologie supprimée"];
-header('location: ../home.php');
+header('location: ../home.php?page=' . $_SESSION["prev_page"]);

@@ -65,4 +65,4 @@ $stmt->execute([
 ]);
 
 $_SESSION["flash"] = ["status" => "success", "message" => "Nouvelle chronologie ajoutée"];
-header("location: ../home.php");
+header('location: ../home.php?page=' . $_SESSION["prev_page"]);
