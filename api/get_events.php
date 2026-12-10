@@ -24,16 +24,16 @@ function getEvents(int $page = 1): array
         array_push($eventsByCompany[$key], $event);
     }
 
-    foreach($eventsByCompany as $key => &$value)
+    foreach($eventsByCompany as $key => $value)
     {
-        foreach($value as &$event)
+        for($i = 0 ; $i < count($value) ; $i++)
         {
-            if(str_contains($event["type"], "Candidature ") && count($value) === 1)
+            if(str_contains($value[$i]["type"], "Candidature ") && count($value) === 1)
             {
-                $ts = strtotime($event["date"]);
+                $ts = strtotime($value[$i]["date"]);
                 if(time() - $ts > 10 * 24 * 3600)
                 {
-                    $event["relaunch"] = true;
+                    $eventsByCompany[$key][$i]["relaunch"] = true;
                 }
             }
         }

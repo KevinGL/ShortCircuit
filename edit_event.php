@@ -82,7 +82,7 @@ $currentEvent = getEventFromId(htmlspecialchars($_GET["id"]));
     <header class="bg-white border-b border-slate-200 shadow-sm">
         <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex justify-between items-center">
             <h1 class="text-lg font-bold text-indigo-600">🚀 Modifier un événement</h1>
-            <a href="home.php" class="text-sm font-medium text-slate-500 hover:text-indigo-600 transition flex items-center gap-1">
+            <a href="<?= $_SERVER['HTTP_REFERER'] ?>" class="text-sm font-medium text-slate-500 hover:text-indigo-600 transition flex items-center gap-1">
                 &larr; Revenir à la chronologie
             </a>
         </div>
