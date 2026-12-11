@@ -6,6 +6,7 @@ require_once __DIR__ . "/utils/event.php";
 require_once __DIR__ . "/api/get_last_event.php";
 require_once __DIR__ . "/api/get_events.php";
 require_once __DIR__ . "/utils/pagination.php";
+require_once __DIR__ . "/utils/event.php";
 
 if(!isset($_SESSION["auth"]))
 {
@@ -49,6 +50,7 @@ if(empty($events) && $lastEvent !== "")
 $currentEvent = getEventFromId(htmlspecialchars($_GET["id"]));
 
 savePrevPage();
+$lastEvent = isLastEvent($_GET["id"], $_GET["society"]);
 
 ?>
 
@@ -128,6 +130,14 @@ savePrevPage();
                 <button class="w-full sm:flex-1 px-4 py-2.5 border border-transparent text-sm font-semibold rounded-xl text-white bg-indigo-600 hover:bg-indigo-700 shadow-md transition">
                     Sauvegarder l'événement
                 </button>
+
+                <?php if($lastEvent): ?>
+                
+                    <div id="delete" class="w-full sm:flex-1 px-4 py-2.5 border border-transparent text-sm text-center font-semibold rounded-xl text-white bg-red-600 hover:bg-red-700 shadow-md transition">
+                        Supprimer l'événement
+                    </div>
+
+                <?php endif ?>
             </form>
         </div>
 
@@ -147,7 +157,19 @@ savePrevPage();
     {
         document.getElementById("ok_flash").addEventListener("click", () =>
         {
-        document.getElementById("flash").remove();
+            document.getElementById("flash").remove();
+        });
+    }
+
+    const idDelete = document.getElementById("delete");
+    if(idDelete)
+    {
+        idDelete.addEventListener("click", () =>
+        {
+            if(confirm("Supprimer cet événement ?"))
+            {
+                window.location = "/api/delete_event.php?id=<?= $_GET['id'] ?>&society=<?= $_GET['society'] ?>";
+            }
         });
     }
 </script>
