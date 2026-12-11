@@ -32,6 +32,9 @@ if(!$res)
 
 $id = $res["id"];
 
+$stmt = $pdo->prepare("DELETE FROM society WHERE id = :id");
+$stmt->execute(["id" => $id]);
+
 $stmt = $pdo->prepare("DELETE FROM event WHERE society_id = :id");
 $stmt->execute(["id" => $id]);
 
